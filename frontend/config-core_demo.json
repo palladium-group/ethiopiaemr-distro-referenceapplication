@@ -70,12 +70,12 @@
       }
     ]
   },
-  "@kenyaemr/esm-login-app": {
+  "@palladium-ethiopia/esm-login-app": {
     "logo": {
-      "src": "/openmrs/spa/kenyaemr-login-logo.png"
+      "src": "/openmrs/spa/primary-logo.png"
     },
     "links": {
-      "src": "/openmrs/spa/home/service-queues"
+      "loginSuccess": "${openmrsSpaBase}/home/patient-scoreboard"
     }
   },
   "@kenyaemr/esm-patient-clinical-view-app": {
@@ -833,6 +833,7 @@
             }
           },
           "patient-appointments-summary-dashboard": {
+            "path": "appointments",
             "Display conditions": {
               "privileges": ["o3: View Patient Chart Appointments"]
             }
@@ -1109,7 +1110,7 @@
     }
   },
   "@openmrs/esm-app-shell": {
-    "Enabled feature flags": ["mpiFlag", "rde"]
+    "Enabled feature flags": ["rde"]
   },
   "@openmrs/esm-patient-attachments-app": {
     "maxFileSize": 5

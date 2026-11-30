@@ -44,14 +44,17 @@ services:
     depends_on:
       - db
     environment:
-      OMRS_CONFIG_MODULE_WEB_ADMIN: "true"
+      OMRS_CONFIG_MODULE_WEB_ADMIN: "false"
       OMRS_CONFIG_AUTO_UPDATE_DATABASE: "true"
       OMRS_CONFIG_CREATE_TABLES: "false"
       OMRS_CONFIG_CONNECTION_SERVER: db
       OMRS_CONFIG_CONNECTION_DATABASE: openmrs
       OMRS_CONFIG_CONNECTION_USERNAME: ${OMRS_DB_USER:-openmrs}
       OMRS_CONFIG_CONNECTION_PASSWORD: ${OMRS_DB_PASSWORD:-openmrs}
-      OPENFN_API_KEY: ${OPENFN_API_KEY}
+      # Password for the shr-pull-svc account the SHR module provisions on start, so OpenFn
+      # can claim outbox work. Unset means no account is created, the pull endpoints stay
+      # closed, and nothing reaches the SHR — this is the only delivery path.
+      SHR_PULL_PASSWORD: ${SHR_PULL_PASSWORD}
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/openmrs"]
       timeout: 5s
