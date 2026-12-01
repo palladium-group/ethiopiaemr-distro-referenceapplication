@@ -9,9 +9,12 @@ FROM --platform=$BUILDPLATFORM maven:3.9-eclipse-temurin-21-alpine AS content-pa
 WORKDIR /content
 COPY frontend/content-package-pom.xml pom.xml
 
+ARG CONTENT_CACHE_BUST=local
+
 # Download and unpack the content-package from Mekom Nexus.
 # Build fails if download fails — never ship an empty/unbranded image.
 RUN --mount=type=secret,id=m2settings,target=/root/.m2/settings.xml,required=false \
+    echo "Content cache bust: ${CONTENT_CACHE_BUST}" && \
     mvn -U -ntp dependency:unpack \
         -Dartifact=org.ethiopiaemr.content:ethiopiaemr-package:1.0.3-SNAPSHOT:zip \
         -DoutputDirectory=/content/extracted || \
@@ -45,7 +48,10 @@ RUN echo "=== extracted content-package layout ===" && \
 #--------------------------------------------
 FROM --platform=$BUILDPLATFORM node:20-alpine AS dev
 
+# Pin the app-shell (never floating "next") and keep it in lockstep with the
+# patient-chart suite: 5295+ breaks stable 12.3.4 (assignedExtensions.flatMap).
 ARG APP_SHELL_VERSION=10.0.1-pre.5263
+ARG FRONTEND_CACHE_BUST=local
 
 RUN mkdir -p /app
 WORKDIR /app
@@ -55,7 +61,12 @@ COPY frontend/spa-build-config.json .
 COPY frontend/rename-packages.sh .
 COPY frontend/favicon.ico .
 
-RUN npx --legacy-peer-deps openmrs@${APP_SHELL_VERSION:-next} \
+# Pin postcss-selector-parser: 7.2.0 double-escapes CSS-module classes (broken nav/headers).
+RUN printf '{"dependencies":{"openmrs":"%s"},"overrides":{"postcss-modules-scope":{"postcss-selector-parser":"7.1.8"},"postcss-modules-local-by-default":{"postcss-selector-parser":"7.1.8"}}}' \
+    "${APP_SHELL_VERSION}" > package.json && npm install --legacy-peer-deps --no-audit --no-fund
+
+RUN echo "Frontend cache bust: ${FRONTEND_CACHE_BUST}" && \
+    npx --legacy-peer-deps openmrs@${APP_SHELL_VERSION:-next} \
     assemble --manifest --mode config \
     --config spa-assemble-config.json \
     --target ./spa

@@ -1,5 +1,5 @@
 name: Build & Push
-run-name: "Build prod-test · ${{ github.ref_name }} by @${{ github.actor }}"
+run-name: "Build prod-v1.0.3 · ${{ github.ref_name }} by @${{ github.actor }}"
 
 on:
   push:
@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   build:
-    name: "Build & push ${{ matrix.service }} (prod-test)"
+    name: "Build & push ${{ matrix.service }} (prod-v1.0.3)"
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
@@ -64,7 +64,7 @@ jobs:
           images: |
             ${{ env.IMAGE_NAMESPACE }}/ethiopiaemr-${{ matrix.service }}
           tags: |
-            type=raw,value=prod-test
+            type=raw,value=prod-v1.0.3
             type=sha
 
       - name: Build and push ${{ matrix.service }} (with Maven settings)
@@ -73,6 +73,8 @@ jobs:
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.file }}
+          no-cache: true
+          pull: true
           push: ${{ env.PUSH_IMAGE == 'true' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -85,6 +87,8 @@ jobs:
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.file }}
+          no-cache: true
+          pull: true
           push: ${{ env.PUSH_IMAGE == 'true' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -101,6 +105,16 @@ jobs:
           username: ${{ secrets.VM_USER }}
           password: ${{ secrets.VM_PASSWORD }}
           script: |
+            set -eu
             NAMESPACE=ethioemr-tenant-dembelahc
-            kubectl rollout restart deployment/dembelahc-frontend -n $NAMESPACE
-            kubectl rollout restart deployment/dembelahc-backend -n $NAMESPACE
+            FRONTEND_CONTAINER=$(kubectl get deployment/dembelahc-frontend -n "$NAMESPACE" -o jsonpath='{.spec.template.spec.containers[0].name}')
+            BACKEND_CONTAINER=$(kubectl get deployment/dembelahc-backend -n "$NAMESPACE" -o jsonpath='{.spec.template.spec.containers[0].name}')
+
+            kubectl set image deployment/dembelahc-frontend -n "$NAMESPACE" \
+              "$FRONTEND_CONTAINER=${{ secrets.DOCKERHUB_USERNAME }}/ethiopiaemr-frontend:prod-v1.0.3"
+            kubectl set image deployment/dembelahc-backend -n "$NAMESPACE" \
+              "$BACKEND_CONTAINER=${{ secrets.DOCKERHUB_USERNAME }}/ethiopiaemr-backend:prod-v1.0.3"
+            kubectl rollout restart deployment/dembelahc-frontend -n "$NAMESPACE"
+            kubectl rollout restart deployment/dembelahc-backend -n "$NAMESPACE"
+            kubectl rollout status deployment/dembelahc-frontend -n "$NAMESPACE" --timeout=600s
+            kubectl rollout status deployment/dembelahc-backend -n "$NAMESPACE" --timeout=600s
