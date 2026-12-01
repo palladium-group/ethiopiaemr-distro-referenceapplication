@@ -56,16 +56,15 @@
         <teleconsultation.version>2.0.0</teleconsultation.version>
         <uicommons.version>2.26.0</uicommons.version>
         <uiframework.version>3.25.0</uiframework.version>
-        <webservices.rest.version>3.3.0</webservices.rest.version>
-        <owa.version>1.15.0</owa.version>
+        <webservices.rest.version>3.5.0</webservices.rest.version>
 
         <!-- KenyaEMR Modules -->
         <facilityreporting.version>1.2.2-SNAPSHOT</facilityreporting.version>
         <hivtestingservices.version>1.5.7-SNAPSHOT</hivtestingservices.version>
         <jasperreport.version>2.1.0-SNAPSHOT</jasperreport.version>
         <kenyacore.version>3.0.2-SNAPSHOT</kenyacore.version>
-        <kenyaemr.cashier.version>4.2.10-SNAPSHOT</kenyaemr.cashier.version>
-        <kenyaemr.version>19.4.3-SNAPSHOT</kenyaemr.version>
+        <ethiopiaemrbilling.version>5.0.0-SNAPSHOT</ethiopiaemrbilling.version>
+        <kenyaemr.version>19.3.1-SNAPSHOT</kenyaemr.version>
         <ethiopiaemr-labonfhir.version>1.5.4-SNAPSHOT</ethiopiaemr-labonfhir.version>
         <kenyaemrCharts.version>1.6.8</kenyaemrCharts.version>
         <kenyaemrextras.version>1.4.4-SNAPSHOT</kenyaemrextras.version>
@@ -76,18 +75,22 @@
         <kenyakeypop.version>1.4.1-SNAPSHOT</kenyakeypop.version>
         <prep.version>1.4.5-SNAPSHOT</prep.version>
         <stockmanagement.version>2.1.0</stockmanagement.version>
-        <orderexpansion.version>1.0.1-SNAPSHOT</orderexpansion.version>
+        <orderexpansion.version>1.0.2</orderexpansion.version>
         <operationtheater.version>1.9.0-SNAPSHOT</operationtheater.version>
         <atomfeed.version>2.6.3</atomfeed.version>
         <insuranceclaims.version>1.2.2-SNAPSHOT</insuranceclaims.version>
 
         <!-- EthiopiaEMR Modules -->
-        <ethiopiaemrcustommodule.version>1.0.0-SNAPSHOT</ethiopiaemrcustommodule.version>
-       <ethiopiaemretl.version>1.0.0-SNAPSHOT</ethiopiaemretl.version>
-        <ethiopiaemrreports.version>1.0.1-SNAPSHOT</ethiopiaemrreports.version>
+        <ethiopiaemrcore.version>1.0.0-SNAPSHOT</ethiopiaemrcore.version>
+        <ethiopiaemrcustommodule.version>1.0.2-SNAPSHOT</ethiopiaemrcustommodule.version>
+        <ethiopiaemrshr.version>1.0.25-SNAPSHOT</ethiopiaemrshr.version>
+        <ethiopiaemrshrclient.version>1.0.3-SNAPSHOT</ethiopiaemrshrclient.version>
+        <ethiopiaemrreferral.version>1.0.0-SNAPSHOT</ethiopiaemrreferral.version>
+        <ethiopiaemretl.version>1.10.0-SNAPSHOT</ethiopiaemretl.version>
+        <ethiopiaemrreports.version>1.13.0-SNAPSHOT</ethiopiaemrreports.version>
 
         <!-- OpenMRS Core platform -->
-        <openmrs.version>2.8.6</openmrs.version>
+        <openmrs.version>2.8.7</openmrs.version>
         <!-- Docker base image tag for openmrs-core -->
         <docker.openmrs-core.tag>2.8.x</docker.openmrs-core.tag>
 
@@ -102,16 +105,16 @@
         <!--   1. Activate its profile: mvn install -P with-spa         -->
         <!--   2. Set property: mvn install -Dinclude.spa=true          -->
         <!-- ========================================================== -->
-        <spa.version>3.0.0-SNAPSHOT</spa.version>
-        <cohort.version>3.0.0</cohort.version>
+        <spa.version></spa.version>
+        <cohort.version></cohort.version>
 
         <!-- Conditional entries for distro.properties (empty = excluded) -->
-        <omod.spa.entry>3.0.0-SNAPSHOT</omod.spa.entry>
-        <omod.cohort.entry>3.0.0</omod.cohort.entry>
+        <omod.spa.entry></omod.spa.entry>
+        <omod.cohort.entry></omod.cohort.entry>
     </properties>
 
     <dependencies>
-        <!--This points to MOH nexus repository merged with ethipian content  -->
+
         <dependency>
             <groupId>io.github.abdi-icap</groupId>
             <artifactId>ethiopiaemr-package</artifactId>
@@ -217,21 +220,12 @@
             <version>${teleconsultation.version}</version>
             <scope>provided</scope>
         </dependency>
-        <!-- Please remove this because EthiOHri has already reporting module which implment ethiopian calendar  -->
-        <dependency>
-          <groupId>org.openmrs.module</groupId>
-          <artifactId>reporting-omod</artifactId>
-          <version>${reporting.version}</version>
-          <scope>provided</scope>
-
-        </dependency>
         <dependency>
             <groupId>org.openmrs.module</groupId>
-            <artifactId>owa-omod</artifactId>
-            <version>${owa.version}</version>
-            <scope>runtime</scope>
+            <artifactId>reporting-omod</artifactId>
+            <version>${reporting.version}</version>
+            <scope>provided</scope>
         </dependency>
-
         <dependency>
             <groupId>org.openmrs.module</groupId>
             <artifactId>reportingrest-omod</artifactId>
@@ -334,11 +328,11 @@
             <version>${groovy.version}</version>
             <scope>provided</scope>
         </dependency>
-        <!-- Add KenyaEMR Cashier dependency -->
+        <!-- EthiopiaEMR Billing (fork of KenyaEMR Cashier; module id stays kenyaemr.cashier) -->
         <dependency>
             <groupId>org.openmrs.module</groupId>
-            <artifactId>kenyaemr.cashier-omod</artifactId>
-            <version>${kenyaemr.cashier.version}</version>
+            <artifactId>ethiopiaemr-module-billing-omod</artifactId>
+            <version>${ethiopiaemrbilling.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -433,8 +427,32 @@
         </dependency>
         <dependency>
             <groupId>org.openmrs.module</groupId>
+            <artifactId>ethiopiaemrcore-omod</artifactId>
+            <version>${ethiopiaemrcore.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.openmrs.module</groupId>
             <artifactId>ethiopiaemr-custom-module-omod</artifactId>
             <version>${ethiopiaemrcustommodule.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.openmrs.module</groupId>
+            <artifactId>ethiopiaemr-module-shr-omod</artifactId>
+            <version>${ethiopiaemrshr.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.openmrs.module</groupId>
+            <artifactId>ethiopiaemr-module-shr-client-omod</artifactId>
+            <version>${ethiopiaemrshrclient.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.openmrs.module</groupId>
+            <artifactId>ethiopiaemr-module-referral-omod</artifactId>
+            <version>${ethiopiaemrreferral.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -525,7 +543,7 @@
                             <target>
                                 <replace file="${project.build.directory}/sdk-distro/web/Dockerfile"
                                          token="FROM openmrs/openmrs-core:nightly-amazoncorretto-11"
-                                         value="FROM openmrs/openmrs-core:${docker.openmrs-core.tag}"/>
+                                         value="FROM openmrs/openmrs-core:${docker.openmrs-core.tag}" />
                             </target>
                         </configuration>
                     </execution>
@@ -661,7 +679,6 @@
                 <enabled>false</enabled>
             </snapshots>
         </repository>
-
         <repository>
             <id>mks-repo-snapshots</id>
             <name>Mekom Solutions Nexus Snapshots</name>
@@ -674,19 +691,16 @@
                 <updatePolicy>always</updatePolicy>
             </snapshots>
         </repository>
-
         <repository>
             <id>central</id>
             <name>Maven Central</name>
             <url>https://repo1.maven.org/maven2/</url>
         </repository>
-
         <repository>
             <id>openmrs-repo</id>
             <name>OpenMRS Nexus Repository</name>
             <url>https://mavenrepo.openmrs.org/public</url>
         </repository>
-
         <repository>
             <id>openmrs-mod-repo</id>
             <name>OpenMRS Module Repository</name>
@@ -729,7 +743,6 @@
                 <enabled>false</enabled>
             </releases>
         </repository>
-
     </repositories>
 
     <pluginRepositories>
