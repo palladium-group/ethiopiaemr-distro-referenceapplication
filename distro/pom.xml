@@ -49,7 +49,7 @@
         <openconceptlab.version>2.6.0-SNAPSHOT</openconceptlab.version>
         <ordertemplates.version>2.2.0</ordertemplates.version>
         <queue.version>2.9.0-SNAPSHOT</queue.version>
-        <!-- <reporting.version>2.1.0</reporting.version>  -->
+        <reporting.version>2.1.0</reporting.version>
         <reportingcompatibility.version>2.10.0</reportingcompatibility.version>
         <reportingrest.version>1.15.0</reportingrest.version>
         <serialization-xstream.version>0.4.0-SNAPSHOT</serialization-xstream.version>
@@ -57,7 +57,7 @@
         <uicommons.version>2.26.0</uicommons.version>
         <uiframework.version>3.25.0</uiframework.version>
         <webservices.rest.version>3.3.0</webservices.rest.version>
-<!--        <owa.version>1.15.0</owa.version>-->
+        <owa.version>1.15.0</owa.version>
 
         <!-- KenyaEMR Modules -->
         <facilityreporting.version>1.2.2-SNAPSHOT</facilityreporting.version>
@@ -93,7 +93,7 @@
 
 
         <!-- Content Packages -->
-        <ethiopiaemr-package.version>1.0.11</ethiopiaemr-package.version>
+        <ethiopiaemr-package.version>1.0.12</ethiopiaemr-package.version>
 
         <!-- ========================================================== -->
         <!-- Optional Module Versions (empty by default = not included) -->
@@ -108,14 +108,6 @@
         <!-- Conditional entries for distro.properties (empty = excluded) -->
         <omod.spa.entry>3.0.0-SNAPSHOT</omod.spa.entry>
         <omod.cohort.entry>3.0.0</omod.cohort.entry>
-
-        <!--EthiOhri properties  -->
-        <ethiohri.version>1.0.0</ethiohri.version>
-        <ethiohri-helper.version>1.0.1</ethiohri-helper.version>
-        <ethiohri-api.version>1.0.2</ethiohri-api.version>
-        <ethiohri-aop.version>1.0.2</ethiohri-aop.version>
-        <ethiohri.mamba.version>2.1.8</ethiohri.mamba.version>
-        <reporting.version>2.2.2</reporting.version>
     </properties>
 
     <dependencies>
@@ -226,19 +218,19 @@
             <scope>provided</scope>
         </dependency>
         <!-- Please remove this because EthiOHri has already reporting module which implment ethiopian calendar  -->
-        <!-- <dependency>
+        <dependency>
           <groupId>org.openmrs.module</groupId>
           <artifactId>reporting-omod</artifactId>
           <version>${reporting.version}</version>
           <scope>provided</scope>
 
-        </dependency> -->
-<!--        <dependency>-->
-<!--            <groupId>org.openmrs.module</groupId>-->
-<!--            <artifactId>owa-omod</artifactId>-->
-<!--            <version>${owa.version}</version>-->
-<!--            <scope>runtime</scope>-->
-<!--        </dependency>-->
+        </dependency>
+        <dependency>
+            <groupId>org.openmrs.module</groupId>
+            <artifactId>owa-omod</artifactId>
+            <version>${owa.version}</version>
+            <scope>runtime</scope>
+        </dependency>
 
         <dependency>
             <groupId>org.openmrs.module</groupId>
@@ -469,44 +461,6 @@
             <version>${atomfeed.version}</version>
             <scope>provided</scope>
         </dependency>
-
-        <!-- EthiOhri dependencies  -->
-        <dependency>
-            <groupId>io.github.abdi-icap</groupId>
-            <artifactId>aop-omod</artifactId>
-            <version>${ethiohri-aop.version}</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>io.github.abdi-icap</groupId>
-            <artifactId>ethiohri.api-omod</artifactId>
-            <version>${ethiohri-api.version}</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>io.github.abdi-icap</groupId>
-            <artifactId>ethiohrihelper-omod</artifactId>
-            <version>${ethiohri-helper.version}</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>io.github.abdi-icap</groupId>
-            <artifactId>ethiohri-mamba-omod</artifactId>
-            <version>${ethiohri.mamba.version}</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>io.github.abdi-icap</groupId>
-            <artifactId>reporting-omod</artifactId>
-            <version>${reporting.version}</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <!-- End of EthiOhri dependencie definition   -->
     </dependencies>
 
     <build>
@@ -696,20 +650,6 @@
                 <enabled>true</enabled>
             </releases>
         </repository>
-        <!--EthiOhri content  -->
-        <!-- <repository>
-          <id>nexus-snapshots</id>
-          <name>MOH Solutions Nexus Snapshots</name>
-          <url>https://maven-repo.dh.moh.gov.et/repository/maven-snapshots</url>
-          <releases>
-            <enabled>false</enabled>
-          </releases>
-          <snapshots>
-            <enabled>true</enabled>
-            <updatePolicy>always</updatePolicy>
-          </snapshots>
-        </repository> -->
-
         <repository>
             <id>mks-repo</id>
             <name>Mekom Solutions Nexus Releases</name>
