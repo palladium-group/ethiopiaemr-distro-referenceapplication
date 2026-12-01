@@ -65,7 +65,7 @@
         <jasperreport.version>2.1.0-SNAPSHOT</jasperreport.version>
         <kenyacore.version>3.0.2-SNAPSHOT</kenyacore.version>
         <kenyaemr.cashier.version>4.2.10-SNAPSHOT</kenyaemr.cashier.version>
-        <kenyaemr.version>19.3.1-SNAPSHOT</kenyaemr.version>
+        <kenyaemr.version>19.4.3-SNAPSHOT</kenyaemr.version>
         <ethiopiaemr-labonfhir.version>1.5.4-SNAPSHOT</ethiopiaemr-labonfhir.version>
         <kenyaemrCharts.version>1.6.8</kenyaemrCharts.version>
         <kenyaemrextras.version>1.4.4-SNAPSHOT</kenyaemrextras.version>
