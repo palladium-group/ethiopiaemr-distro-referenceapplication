@@ -100,25 +100,6 @@
           }
         }
       },
-      "hiv-care-and-treatment-slot": {
-        "configure": {
-          "hiv-patient-visit-summary-dashboard-link": {
-            "Display conditions": {
-              "privileges": ["o3: View HIV & Care Dashboard"]
-            }
-          },
-          "defaulter-tracing-dashboard-link": {
-            "Display conditions": {
-              "privileges": ["o3: View HIV & Care Dashboard"]
-            }
-          },
-          "hts-dashboard-link": {
-            "Display conditions": {
-              "privileges": ["o3: View HIV & Care Dashboard"]
-            }
-          }
-        }
-      },
       "special-clinics-slot": {
         "configure": {
           "hiv-care-and-treatment-dashboard-group-link": {
