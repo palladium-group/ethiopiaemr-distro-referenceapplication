@@ -658,6 +658,16 @@
 
   <repositories>
     <repository>
+      <id>moh-repo-snapshots</id>
+      <name>MOH Nexus Snapshots</name>
+      <url>https://maven-repo.dh.moh.gov.et/repository/maven-snapshots</url>
+      <releases><enabled>false</enabled></releases>
+      <snapshots>
+        <enabled>true</enabled>
+        <updatePolicy>always</updatePolicy>
+      </snapshots>
+    </repository>
+    <repository>
       <id>github-palladiumkennya-initializer</id>
       <name>Palladium Kenya Initializer Module Repository</name>
       <url>https://maven.pkg.github.com/palladiumkenya/openmrs-module-initializer</url>

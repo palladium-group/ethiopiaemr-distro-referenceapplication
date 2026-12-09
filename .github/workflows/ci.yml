@@ -2,9 +2,9 @@ name: Build and Publish
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, deploy-boko-moh]
   push:
-    branches: [main]
+    branches: [main, deploy-boko-moh]
 
 jobs:
   build:
@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: read
     env:
-      MAVEN_SETTINGS_XML: ${{ secrets.MAVEN_SETTINGS_XML }}
+      MAVEN_SETTINGS_XML: ${{ secrets.MAVEN_SETTINGS_XML_MOH }}
     strategy:
       matrix:
         java: ["8"]
@@ -28,12 +28,11 @@ jobs:
           java-version: ${{ matrix.java }}
           cache: "maven"
 
-      - name: Write Maven settings (from secret)
+      - name: Write Maven settings
         if: ${{ env.MAVEN_SETTINGS_XML != '' }}
         run: |
-          cat > /tmp/maven-settings.xml <<'EOF'
-          ${{ env.MAVEN_SETTINGS_XML }}
-          EOF
+          umask 077
+          printf '%s' "$MAVEN_SETTINGS_XML" > /tmp/maven-settings.xml
 
       - name: Build and Test
         run: |
@@ -80,6 +79,11 @@ jobs:
               "id": "github-palladiumkennya-initializer",
               "username": "${{ github.actor }}",
               "password": "${{ secrets.PAT_ACCESS_TOKEN }}"
+            },
+            {
+              "id": "moh-repo-snapshots",
+              "username": "${{ secrets.MAVEN_USERNAME_MOH }}",
+              "password": "${{ secrets.MAVEN_TOKEN_MOH }}"
             }]
 
       - name: Publish Distribution
