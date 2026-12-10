@@ -82,7 +82,7 @@
 
     <!-- EthiopiaEMR Modules -->
     <ethiopiaemrcore.version>1.0.0-SNAPSHOT</ethiopiaemrcore.version>
-    <ethiopiaemrcustommodule.version>1.0.2-SNAPSHOT</ethiopiaemrcustommodule.version>
+    <ethiopiaemrcustommodule.version>1.0.3</ethiopiaemrcustommodule.version>
     <ethiopiaemrshr.version>1.0.25-SNAPSHOT</ethiopiaemrshr.version>
     <ethiopiaemrshrclient.version>1.0.3-SNAPSHOT</ethiopiaemrshrclient.version>
     <ethiopiaemrreferral.version>1.0.0-SNAPSHOT</ethiopiaemrreferral.version>
