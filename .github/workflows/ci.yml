@@ -81,6 +81,11 @@ jobs:
               "password": "${{ secrets.PAT_ACCESS_TOKEN }}"
             },
             {
+              "id": "moh-repo",
+              "username": "${{ secrets.MAVEN_USERNAME_MOH }}",
+              "password": "${{ secrets.MAVEN_TOKEN_MOH }}"
+            },
+            {
               "id": "moh-repo-snapshots",
               "username": "${{ secrets.MAVEN_USERNAME_MOH }}",
               "password": "${{ secrets.MAVEN_TOKEN_MOH }}"
