@@ -82,11 +82,11 @@
 
     <!-- EthiopiaEMR Modules -->
     <ethiopiaemrcore.version>1.0.0-SNAPSHOT</ethiopiaemrcore.version>
-    <ethiopiaemrcustommodule.version>1.0.2-SNAPSHOT</ethiopiaemrcustommodule.version>
+    <ethiopiaemrcustommodule.version>1.0.3</ethiopiaemrcustommodule.version>
     <ethiopiaemrshr.version>1.0.25-SNAPSHOT</ethiopiaemrshr.version>
     <ethiopiaemrshrclient.version>1.0.3-SNAPSHOT</ethiopiaemrshrclient.version>
     <ethiopiaemrreferral.version>1.0.0-SNAPSHOT</ethiopiaemrreferral.version>
-    <ethiopiaemretl.version>1.10.0-SNAPSHOT</ethiopiaemretl.version>
+    <ethiopiaemretl.version>1.10.1-SNAPSHOT</ethiopiaemretl.version>
     <ethiopiaemrreports.version>1.13.0-SNAPSHOT</ethiopiaemrreports.version>
 
     <!-- OpenMRS Core platform -->
@@ -658,6 +658,23 @@
 
   <repositories>
     <repository>
+      <id>moh-repo</id>
+      <name>MOH Nexus Releases</name>
+      <url>https://maven-repo.dh.moh.gov.et/repository/maven-releases</url>
+      <releases><enabled>true</enabled></releases>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+    <repository>
+      <id>moh-repo-snapshots</id>
+      <name>MOH Nexus Snapshots</name>
+      <url>https://maven-repo.dh.moh.gov.et/repository/maven-snapshots</url>
+      <releases><enabled>false</enabled></releases>
+      <snapshots>
+        <enabled>true</enabled>
+        <updatePolicy>always</updatePolicy>
+      </snapshots>
+    </repository>
+    <repository>
       <id>github-palladiumkennya-initializer</id>
       <name>Palladium Kenya Initializer Module Repository</name>
       <url>https://maven.pkg.github.com/palladiumkenya/openmrs-module-initializer</url>
@@ -727,6 +744,7 @@
       <id>openmrs-repo-snapshots</id>
       <name>OpenMRS Snapshots</name>
       <url>https://openmrs.jfrog.io/artifactory/snapshots</url>
+      <releases><enabled>false</enabled></releases>
       <snapshots>
         <enabled>true</enabled>
       </snapshots>

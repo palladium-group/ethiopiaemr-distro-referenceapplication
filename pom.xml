@@ -125,6 +125,23 @@
 
   <repositories>
     <repository>
+      <id>moh-repo</id>
+      <name>MOH Nexus Releases</name>
+      <url>https://maven-repo.dh.moh.gov.et/repository/maven-releases</url>
+      <releases><enabled>true</enabled></releases>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+    <repository>
+      <id>moh-repo-snapshots</id>
+      <name>MOH Nexus Snapshots</name>
+      <url>https://maven-repo.dh.moh.gov.et/repository/maven-snapshots</url>
+      <releases><enabled>false</enabled></releases>
+      <snapshots>
+        <enabled>true</enabled>
+        <updatePolicy>always</updatePolicy>
+      </snapshots>
+    </repository>
+    <repository>
       <id>openmrs-repo</id>
       <name>OpenMRS Nexus Repository</name>
       <url>https://mavenrepo.openmrs.org/public</url>
