@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: read
     env:
-      MAVEN_SETTINGS_XML: ${{ secrets.MAVEN_SETTINGS_XML }}
+      MAVEN_SETTINGS_XML: ${{ secrets.MAVEN_SETTINGS_XML_MOH }}
     strategy:
       matrix:
         java: ["8"]
@@ -31,9 +31,8 @@ jobs:
       - name: Write Maven settings (from secret)
         if: ${{ env.MAVEN_SETTINGS_XML != '' }}
         run: |
-          cat > /tmp/maven-settings.xml <<'EOF'
-          ${{ env.MAVEN_SETTINGS_XML }}
-          EOF
+          umask 077
+          printf '%s' "$MAVEN_SETTINGS_XML" > /tmp/maven-settings.xml
 
       - name: Build and Test
         run: |
@@ -67,6 +66,16 @@ jobs:
         with:
           servers: |
             [{
+              "id": "moh-repo",
+              "username": "${{ secrets.MAVEN_USERNAME_MOH }}",
+              "password": "${{ secrets.MAVEN_TOKEN_MOH }}"
+            },
+            {
+              "id": "moh-repo-snapshots",
+              "username": "${{ secrets.MAVEN_USERNAME_MOH }}",
+              "password": "${{ secrets.MAVEN_TOKEN_MOH }}"
+            },
+            {
               "id": "mks-repo",
               "username": "${{ secrets.MAVEN_USERNAME }}",
               "password": "${{ secrets.MAVEN_TOKEN }}"

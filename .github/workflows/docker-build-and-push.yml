@@ -51,7 +51,7 @@ jobs:
     env:
       IMAGE_NAMESPACE: ${{ secrets.DOCKERHUB_USERNAME }}
       PUSH_IMAGE: ${{ (github.ref == 'refs/heads/main' || (startsWith(github.ref, 'refs/tags/') && contains(github.ref_name, 'prod'))) && secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
-      MAVEN_SETTINGS_XML: ${{ secrets.MAVEN_SETTINGS_XML }}
+      MAVEN_SETTINGS_XML: ${{ secrets.MAVEN_SETTINGS_XML_MOH }}
     strategy:
       matrix:
         include:
